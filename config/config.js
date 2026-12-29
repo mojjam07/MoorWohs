@@ -29,31 +29,39 @@ if (process.env.SUPABASE_DATABASE_URL) {
 }
 
 // Helper to check if origin is allowed
-const isAllowedOrigin = (origin) => {
-  const allowedPatterns = [
-    'http://localhost:3000',
-    'http://localhost:5173',
-    'https://mojeed-rho.vercel.app',
-    /\.vercel\.app$/, // Allow any Vercel deployment
-  ];
+const defaultAllowedOrigins = [
+  'http://localhost:3000',
+  'http://localhost:5173',
+  'https://mojeed-rho.vercel.app',
+  'https://mojjam.space',
+  'https://www.mojjam.space',
+];
 
-  return allowedPatterns.some(pattern =>
-    typeof pattern === 'string' ? pattern === origin : pattern.test(origin)
-  );
+const configuredOrigins = (process.env.CORS_ORIGINS || '')
+  .split(',')
+  .map(origin => origin.trim())
+  .filter(Boolean);
+
+const allowedOrigins = new Set([...defaultAllowedOrigins, ...configuredOrigins]);
+
+const isAllowedOrigin = (origin) => {
+  if (!origin) return true;
+
+  try {
+    const normalized = new URL(origin).origin;
+    if (allowedOrigins.has(normalized)) return true;
+
+    const hostname = new URL(origin).hostname;
+    return hostname === 'vercel.app' || hostname.endsWith('.vercel.app');
+  } catch (_) {
+    return false;
+  }
 };
 
 // CORS callback function for cors middleware (required signature: origin, callback)
 const corsOptionsDelegate = (origin, callback) => {
   // Allow requests with no origin (like mobile apps or curl requests)
-  if (!origin) {
-    return callback(null, true);
-  }
-
-  if (isAllowedOrigin(origin)) {
-    callback(null, true);
-  } else {
-    callback(new Error('Not allowed by CORS'));
-  }
+  callback(null, isAllowedOrigin(origin));
 };
 
 const config = {

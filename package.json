@@ -15,7 +15,7 @@
   "license": "ISC",
   "dependencies": {
     "@supabase/supabase-js": "^2.80.0",
-    "cloudinary": "^1.41.3",
+    "cloudinary": "^2.12.1",
     "cors": "^2.8.5",
     "dotenv": "^17.2.3",
     "express": "^5.1.0",
@@ -23,8 +23,8 @@
     "helmet": "^8.1.0",
     "morgan": "^1.10.1",
     "multer": "^2.0.2",
-    "multer-storage-cloudinary": "^4.0.0",
-    "nodemailer": "^7.0.9",
+    "multer-storage-cloudinary": "^2.2.1",
+    "nodemailer": "^11.4.1",
     "pg": "^8.11.3"
   },
   "engines": {
