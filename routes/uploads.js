@@ -1,25 +1,23 @@
 const express = require('express');
 const multer = require('multer');
-const { CloudinaryStorage } = require('multer-storage-cloudinary');
-const cloudinary = require('cloudinary').v2;
+const cloudinaryStorage = require('multer-storage-cloudinary');
+const cloudinary = require('cloudinary');
 const config = require('../config/config');
 
 const router = express.Router();
 
 // Configure Cloudinary
-cloudinary.config({
+cloudinary.v2.config({
   cloud_name: config.CLOUDINARY_CLOUD_NAME,
   api_key: config.CLOUDINARY_API_KEY,
   api_secret: config.CLOUDINARY_API_SECRET,
 });
 
 // Configure Multer with Cloudinary storage
-const storage = new CloudinaryStorage({
-  cloudinary: cloudinary,
-  params: {
-    folder: 'portfolio-uploads', // Folder in Cloudinary
-    allowed_formats: ['jpg', 'png', 'jpeg', 'gif', 'webp'], // Allowed formats
-  },
+const storage = cloudinaryStorage({
+  cloudinary,
+  folder: 'portfolio-uploads',
+  allowedFormats: ['jpg', 'png', 'jpeg', 'gif', 'webp'],
 });
 
 const upload = multer({ storage: storage });

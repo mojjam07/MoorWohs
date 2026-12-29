@@ -3,7 +3,7 @@ let dbConfig = {};
 if (process.env.SUPABASE_DATABASE_URL) {
   const url = new URL(process.env.SUPABASE_DATABASE_URL);
   dbConfig = {
-    DB_HOST: url.hostname.replace(/^\[|\]$/g, ''), // Strip IPv6 brackets
+    DB_HOST: url.hostname.replace(/^\[|\]$/g, ""), // Strip IPv6 brackets
     DB_PORT: url.port,
     DB_NAME: url.pathname.slice(1), // Remove leading '/'
     DB_USER: url.username,
@@ -12,7 +12,7 @@ if (process.env.SUPABASE_DATABASE_URL) {
 } else if (process.env.DATABASE_URL) {
   const url = new URL(process.env.DATABASE_URL);
   dbConfig = {
-    DB_HOST: url.hostname.replace(/^\[|\]$/g, ''), // Strip IPv6 brackets
+    DB_HOST: url.hostname.replace(/^\[|\]$/g, ""), // Strip IPv6 brackets
     DB_PORT: url.port,
     DB_NAME: url.pathname.slice(1), // Remove leading '/'
     DB_USER: url.username,
@@ -20,29 +20,32 @@ if (process.env.SUPABASE_DATABASE_URL) {
   };
 } else {
   dbConfig = {
-    DB_HOST: process.env.DB_HOST || 'localhost',
+    DB_HOST: process.env.DB_HOST || "localhost",
     DB_PORT: process.env.DB_PORT || 5432,
-    DB_NAME: process.env.DB_NAME || 'portfolio_db',
-    DB_USER: process.env.DB_USER || 'postgres',
-    DB_PASSWORD: process.env.DB_PASSWORD || 'password',
+    DB_NAME: process.env.DB_NAME || "portfolio_db",
+    DB_USER: process.env.DB_USER || "postgres",
+    DB_PASSWORD: process.env.DB_PASSWORD || "password",
   };
 }
 
 // Helper to check if origin is allowed
 const defaultAllowedOrigins = [
-  'http://localhost:3000',
-  'http://localhost:5173',
-  'https://mojeed-rho.vercel.app',
-  'https://mojjam.space',
-  'https://www.mojjam.space',
+  "http://localhost:3000",
+  "http://localhost:5173",
+  "https://mojeed-rho.vercel.app",
+  "https://mojjam.space",
+  "https://www.mojjam.space",
 ];
 
-const configuredOrigins = (process.env.CORS_ORIGINS || '')
-  .split(',')
-  .map(origin => origin.trim())
+const configuredOrigins = (process.env.CORS_ORIGINS || "")
+  .split(",")
+  .map((origin) => origin.trim())
   .filter(Boolean);
 
-const allowedOrigins = new Set([...defaultAllowedOrigins, ...configuredOrigins]);
+const allowedOrigins = new Set([
+  ...defaultAllowedOrigins,
+  ...configuredOrigins,
+]);
 
 const isAllowedOrigin = (origin) => {
   if (!origin) return true;
@@ -52,7 +55,7 @@ const isAllowedOrigin = (origin) => {
     if (allowedOrigins.has(normalized)) return true;
 
     const hostname = new URL(origin).hostname;
-    return hostname === 'vercel.app' || hostname.endsWith('.vercel.app');
+    return hostname === "vercel.app" || hostname.endsWith(".vercel.app");
   } catch (_) {
     return false;
   }
@@ -77,7 +80,7 @@ const config = {
   SUPABASE_ANON_KEY: process.env.SUPABASE_ANON_KEY,
   SUPABASE_SERVICE_ROLE_KEY: process.env.SUPABASE_SERVICE_ROLE_KEY,
   // Email configuration
-  EMAIL_HOST: process.env.EMAIL_HOST || 'smtp.gmail.com',
+  EMAIL_HOST: process.env.EMAIL_HOST || "smtp.gmail.com",
   EMAIL_PORT: process.env.EMAIL_PORT || 587,
   EMAIL_USER: process.env.EMAIL_USER,
   EMAIL_PASS: process.env.EMAIL_PASS,
@@ -86,29 +89,31 @@ const config = {
   // Cloudinary configuration
   CLOUDINARY_CLOUD_NAME: process.env.CLOUDINARY_CLOUD_NAME,
   CLOUDINARY_API_KEY: process.env.CLOUDINARY_API_KEY,
-  CLOUDINARY_API_SECRET: process.env.CLOUDINARY_API_SECRET
+  CLOUDINARY_API_SECRET: process.env.CLOUDINARY_API_SECRET,
 };
 
 // Validate required Supabase keys
 const supabaseConfigValidation = () => {
   const errors = [];
-  
+
   if (!config.SUPABASE_URL) {
-    errors.push('SUPABASE_URL is not set');
+    errors.push("SUPABASE_URL is not set");
   }
   if (!config.SUPABASE_ANON_KEY) {
-    errors.push('SUPABASE_ANON_KEY is not set');
+    errors.push("SUPABASE_ANON_KEY is not set");
   }
   if (!config.SUPABASE_SERVICE_ROLE_KEY) {
-    errors.push('SUPABASE_SERVICE_ROLE_KEY is not set - admin operations will fail due to RLS policies');
+    errors.push(
+      "SUPABASE_SERVICE_ROLE_KEY is not set - admin operations will fail due to RLS policies",
+    );
   }
-  
+
   if (errors.length > 0) {
-    console.warn('⚠️  Supabase Configuration Warnings:');
-    errors.forEach(err => console.warn(`   - ${err}`));
-    console.warn('   Set these environment variables for full functionality\n');
+    console.warn("⚠️  Supabase Configuration Warnings:");
+    errors.forEach((err) => console.warn(`   - ${err}`));
+    console.warn("   Set these environment variables for full functionality\n");
   } else {
-    console.log('✓ Supabase configuration validated');
+    console.log("✓ Supabase configuration validated");
   }
 };
 
